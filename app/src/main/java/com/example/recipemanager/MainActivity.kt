@@ -57,6 +57,16 @@ class MainActivity : AppCompatActivity() {
                             text = "${recipe.name}\n${recipe.category} • ${recipe.preparationTime} min"
                             textSize = 18f
                             setPadding(20, 20, 20, 20)
+
+                            setOnClickListener {
+                                val intent = Intent(
+                                    this@MainActivity,
+                                    RecipeDetailsActivity::class.java
+                                )
+
+                                intent.putExtra("RECIPE_ID", recipe.id)
+                                startActivity(intent)
+                            }
                         }
 
                         recipesContainer.addView(recipeView)

@@ -8,39 +8,31 @@ import android.widget.EditText
 import android.widget.Spinner
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
-import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
 import com.example.recipemanager.data.Recipe
 import com.example.recipemanager.data.RecipeDatabase
-import com.example.recipemanager.repository.RecipeRepository
-import com.example.recipemanager.viewmodel.RecipeViewModel
-import com.example.recipemanager.viewmodel.RecipeViewModelFactory
 import kotlinx.coroutines.launch
 
 class AddRecipeActivity : AppCompatActivity() {
 
-    private lateinit var viewModel: RecipeViewModel
+    private var recipeId: Int = -1
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_add_recipe)
 
-        // Initialize database, repository and ViewModel
         val database = RecipeDatabase.getDatabase(applicationContext)
-        val repository = RecipeRepository(database.recipeDao())
-        val factory = RecipeViewModelFactory(repository)
+        val recipeDao = database.recipeDao()
 
-        viewModel = ViewModelProvider(this, factory)
-            .get(RecipeViewModel::class.java)
-
-        // Find form fields
         val etRecipeName = findViewById<EditText>(R.id.etRecipeName)
         val spCategory = findViewById<Spinner>(R.id.spCategory)
         val etPreparationTime = findViewById<EditText>(R.id.etPreparationTime)
         val etIngredients = findViewById<EditText>(R.id.etIngredients)
         val etInstructions = findViewById<EditText>(R.id.etInstructions)
 
-        // Populate category spinner
+        val btnSaveRecipe = findViewById<Button>(R.id.btnSaveRecipe)
+        val btnCancel = findViewById<Button>(R.id.btnCancel)
+
         val categories = listOf(
             "Main dishes",
             "Desserts",
@@ -55,18 +47,50 @@ class AddRecipeActivity : AppCompatActivity() {
             android.R.layout.simple_spinner_item,
             categories
         )
+
         adapter.setDropDownViewResource(
             android.R.layout.simple_spinner_dropdown_item
         )
+
         spCategory.adapter = adapter
 
-        // Cancel button
-        findViewById<Button>(R.id.btnCancel).setOnClickListener {
+        // Check whether we are editing an existing recipe
+        recipeId = intent.getIntExtra("RECIPE_ID", -1)
+
+        if (recipeId != -1) {
+            btnSaveRecipe.text = "Update recipe"
+
+            lifecycleScope.launch {
+                val recipe = recipeDao.getRecipeById(recipeId)
+
+                if (recipe != null) {
+                    etRecipeName.setText(recipe.name)
+                    etPreparationTime.setText(recipe.preparationTime.toString())
+                    etIngredients.setText(recipe.ingredients)
+                    etInstructions.setText(recipe.instructions)
+
+                    val categoryPosition = categories.indexOf(recipe.category)
+
+                    if (categoryPosition >= 0) {
+                        spCategory.setSelection(categoryPosition)
+                    }
+                } else {
+                    Toast.makeText(
+                        this@AddRecipeActivity,
+                        "Recipe not found",
+                        Toast.LENGTH_SHORT
+                    ).show()
+
+                    finish()
+                }
+            }
+        }
+
+        btnCancel.setOnClickListener {
             finish()
         }
 
-        // Save button
-        findViewById<Button>(R.id.btnSaveRecipe).setOnClickListener {
+        btnSaveRecipe.setOnClickListener {
 
             val name = etRecipeName.text.toString().trim()
             val category = spCategory.selectedItem.toString()
@@ -74,31 +98,53 @@ class AddRecipeActivity : AppCompatActivity() {
             val ingredients = etIngredients.text.toString().trim()
             val instructions = etInstructions.text.toString().trim()
 
-            if (name.isEmpty() || ingredients.isEmpty() ||
-                instructions.isEmpty() || time == null || time <= 0
+            if (
+                name.isEmpty() ||
+                ingredients.isEmpty() ||
+                instructions.isEmpty() ||
+                time == null ||
+                time <= 0
             ) {
                 Toast.makeText(
                     this,
                     "Please fill in all fields correctly.",
                     Toast.LENGTH_SHORT
                 ).show()
+
                 return@setOnClickListener
             }
 
-            val recipe = Recipe(
-                name = name,
-                category = category,
-                preparationTime = time,
-                ingredients = ingredients,
-                instructions = instructions
-            )
-
             lifecycleScope.launch {
-                viewModel.insertRecipe(recipe)
+
+                if (recipeId == -1) {
+                    // Create a new recipe
+                    val recipe = Recipe(
+                        name = name,
+                        category = category,
+                        preparationTime = time,
+                        ingredients = ingredients,
+                        instructions = instructions
+                    )
+
+                    recipeDao.insertRecipe(recipe)
+
+                } else {
+                    // Update an existing recipe
+                    val recipe = Recipe(
+                        id = recipeId,
+                        name = name,
+                        category = category,
+                        preparationTime = time,
+                        ingredients = ingredients,
+                        instructions = instructions
+                    )
+
+                    recipeDao.updateRecipe(recipe)
+                }
 
                 Toast.makeText(
                     this@AddRecipeActivity,
-                    "Recipe saved!",
+                    if (recipeId == -1) "Recipe saved!" else "Recipe updated!",
                     Toast.LENGTH_SHORT
                 ).show()
 

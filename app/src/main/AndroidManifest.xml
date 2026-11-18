@@ -25,6 +25,9 @@
             android:name=".AddRecipeActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".RecipeDetailsActivity"
+            android:exported="false" />
     </application>
 
 </manifest>
