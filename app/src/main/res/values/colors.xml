@@ -1,5 +1,31 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="black">#FF000000</color>
-    <color name="white">#FFFFFFFF</color>
+
+    <!-- RecipeBox brand colors -->
+    <color name="primary">#386B4A</color>
+    <color name="on_primary">#FFFFFF</color>
+
+    <color name="secondary">#789477</color>
+    <color name="on_secondary">#FFFFFF</color>
+
+    <!-- Light theme -->
+    <color name="light_background">#FAF8F3</color>
+    <color name="light_surface">#FFFFFF</color>
+    <color name="light_on_surface">#242B25</color>
+    <color name="light_surface_variant">#E8EDE5</color>
+    <color name="light_on_surface_variant">#444D45</color>
+
+    <!-- Dark theme -->
+    <color name="dark_primary">#A2D0A8</color>
+    <color name="dark_on_primary">#173D25</color>
+
+    <color name="dark_secondary">#B6CDB1</color>
+    <color name="dark_on_secondary">#263C29</color>
+
+    <color name="dark_background">#171C18</color>
+    <color name="dark_surface">#202821</color>
+    <color name="dark_on_surface">#E3E9E1</color>
+    <color name="dark_surface_variant">#39453B</color>
+    <color name="dark_on_surface_variant">#C1CCC0</color>
+
 </resources>

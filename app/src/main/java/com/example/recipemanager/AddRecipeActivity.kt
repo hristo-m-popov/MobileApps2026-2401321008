@@ -128,19 +128,24 @@ class AddRecipeActivity : AppCompatActivity() {
 
                     recipeDao.insertRecipe(recipe)
 
+
                 } else {
                     // Update an existing recipe
-                    val recipe = Recipe(
-                        id = recipeId,
-                        name = name,
-                        category = category,
-                        preparationTime = time,
-                        ingredients = ingredients,
-                        instructions = instructions
-                    )
+                    val existingRecipe = recipeDao.getRecipeById(recipeId)
 
-                    recipeDao.updateRecipe(recipe)
+                    if (existingRecipe != null) {
+                        val updatedRecipe = existingRecipe.copy(
+                            name = name,
+                            category = category,
+                            preparationTime = time,
+                            ingredients = ingredients,
+                            instructions = instructions
+                        )
+
+                        recipeDao.updateRecipe(updatedRecipe)
+                    }
                 }
+
 
                 Toast.makeText(
                     this@AddRecipeActivity,

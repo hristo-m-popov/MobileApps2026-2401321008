@@ -31,4 +31,8 @@ class RecipeRepository(
     suspend fun deleteRecipe(recipe: Recipe) {
         recipeDao.deleteRecipe(recipe)
     }
+
+    fun getFavoriteRecipes(): Flow<List<Recipe>> {
+        return recipeDao.getFavoriteRecipes()
+    }
 }

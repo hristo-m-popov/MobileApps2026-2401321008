@@ -29,4 +29,13 @@ interface RecipeDao {
     // DELETE - Delete a recipe
     @Delete
     suspend fun deleteRecipe(recipe: Recipe)
+
+    @Query("SELECT * FROM recipes WHERE isFavorite = 1 ORDER BY id DESC")
+    fun getFavoriteRecipes(): Flow<List<Recipe>>
+
+    @Query("UPDATE recipes SET isFavorite = :isFavorite WHERE id = :recipeId")
+    suspend fun updateFavoriteStatus(
+        recipeId: Int,
+        isFavorite: Boolean
+    )
 }

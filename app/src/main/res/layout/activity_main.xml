@@ -4,7 +4,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="#FAF8F3"
+    android:background="?attr/colorSurface"
     android:padding="20dp">
 
     <TextView
@@ -79,8 +79,22 @@
                 android:layout_height="wrap_content"
                 android:text="Salads" />
 
+            <Button
+                android:id="@+id/btnFavorites"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Favorites ❤️" />
+
         </LinearLayout>
     </HorizontalScrollView>
+
+    <Button
+        android:id="@+id/btnAddRecipe"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:layout_marginTop="12dp"
+        android:text="+ Add recipe"
+        android:textAllCaps="false" />
 
     <TextView
         android:layout_width="wrap_content"
@@ -97,13 +111,5 @@
         android:layout_height="wrap_content"
         android:orientation="vertical"
         android:layout_marginTop="16dp" />
-
-    <Button
-        android:id="@+id/btnAddRecipe"
-        android:layout_width="match_parent"
-        android:layout_height="56dp"
-        android:layout_marginTop="12dp"
-        android:text="+ Add recipe"
-        android:textAllCaps="false" />
 
 </LinearLayout>

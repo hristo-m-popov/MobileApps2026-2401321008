@@ -14,6 +14,9 @@ class RecipeViewModel(
     val allRecipes: Flow<List<Recipe>> =
         repository.getAllRecipes()
 
+    val favoriteRecipes: Flow<List<Recipe>> =
+        repository.getFavoriteRecipes()
+
     suspend fun insertRecipe(recipe: Recipe) {
         repository.insertRecipe(recipe)
     }
