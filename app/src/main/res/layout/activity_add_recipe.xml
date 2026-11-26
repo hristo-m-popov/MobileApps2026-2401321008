@@ -16,7 +16,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="New Recipe"
-            android:textColor="#315C42"
+            android:textColor="?attr/colorPrimary"
             android:textSize="28sp"
             android:textStyle="bold" />
 
@@ -25,7 +25,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
             android:text="Add your favorite recipe to your cookbook."
-            android:textColor="#777777"
+            android:textColor="?attr/colorOnSurfaceVariant"
             android:textSize="14sp" />
 
         <TextView
@@ -34,7 +34,7 @@
             android:layout_marginTop="24dp"
             android:text="Recipe name"
             android:textStyle="bold"
-            android:textColor="#26382B" />
+            android:textColor="?attr/colorOnSurface" />
 
         <EditText
             android:id="@+id/etRecipeName"
@@ -50,7 +50,7 @@
             android:layout_marginTop="16dp"
             android:text="Category"
             android:textStyle="bold"
-            android:textColor="#26382B" />
+            android:textColor="?attr/colorOnSurface" />
 
         <Spinner
             android:id="@+id/spCategory"
@@ -63,7 +63,7 @@
             android:layout_marginTop="16dp"
             android:text="Preparation time (minutes)"
             android:textStyle="bold"
-            android:textColor="#26382B" />
+            android:textColor="?attr/colorOnSurface" />
 
         <EditText
             android:id="@+id/etPreparationTime"
@@ -79,7 +79,7 @@
             android:layout_marginTop="16dp"
             android:text="Ingredients"
             android:textStyle="bold"
-            android:textColor="#26382B" />
+            android:textColor="?attr/colorOnSurface" />
 
         <EditText
             android:id="@+id/etIngredients"
@@ -96,7 +96,7 @@
             android:layout_marginTop="16dp"
             android:text="Instructions"
             android:textStyle="bold"
-            android:textColor="#26382B" />
+            android:textColor="?attr/colorOnSurface" />
 
         <EditText
             android:id="@+id/etInstructions"

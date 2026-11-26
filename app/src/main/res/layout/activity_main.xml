@@ -4,7 +4,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="?attr/colorSurface"
+    android:background="?android:attr/colorBackground"
     android:padding="20dp">
 
     <TextView
@@ -12,7 +12,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="RecipeBox"
-        android:textColor="#315C42"
+        android:textColor="?attr/colorPrimary"
         android:textSize="30sp"
         android:textStyle="bold" />
 
@@ -21,7 +21,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="4dp"
         android:text="Your personal cookbook"
-        android:textColor="#777777"
+        android:textColor="?attr/colorOnSurfaceVariant"
         android:textSize="14sp" />
 
     <EditText
@@ -29,18 +29,20 @@
         android:layout_width="match_parent"
         android:layout_height="52dp"
         android:layout_marginTop="24dp"
-        android:backgroundTint="#315C42"
+        android:backgroundTint="?attr/colorPrimary"
         android:hint="Search recipes..."
         android:inputType="text"
         android:padding="12dp"
-        android:singleLine="true" />
+        android:singleLine="true"
+        android:textColor="?attr/colorOnSurface"
+        android:textColorHint="?attr/colorOnSurfaceVariant" />
 
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="24dp"
         android:text="Categories"
-        android:textColor="#26382B"
+        android:textColor="?attr/colorOnSurface"
         android:textSize="20sp"
         android:textStyle="bold" />
 
@@ -101,7 +103,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="24dp"
         android:text="My recipes"
-        android:textColor="#26382B"
+        android:textColor="?attr/colorOnSurface"
         android:textSize="20sp"
         android:textStyle="bold" />
 

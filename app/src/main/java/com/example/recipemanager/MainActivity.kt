@@ -17,7 +17,6 @@ import com.example.recipemanager.repository.RecipeRepository
 import com.example.recipemanager.viewmodel.RecipeViewModel
 import com.example.recipemanager.viewmodel.RecipeViewModelFactory
 import kotlinx.coroutines.launch
-import android.graphics.Color
 import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
 import android.view.View
@@ -70,6 +69,7 @@ class MainActivity : AppCompatActivity() {
                     "No recipes found."
                 }
                 textSize = 16f
+                setTextColor(getThemeColor(MaterialR.attr.colorOnSurface))
                 gravity = android.view.Gravity.CENTER
                 setPadding(16, 32, 16, 32)
             }
@@ -108,7 +108,7 @@ class MainActivity : AppCompatActivity() {
             val name = TextView(this).apply {
                 text = recipe.name
                 textSize = 20f
-                setTextColor(Color.rgb(46, 93, 66))
+                setTextColor(getThemeColor(MaterialR.attr.colorPrimary))
                 setTypeface(null, Typeface.BOLD)
                 layoutParams = LinearLayout.LayoutParams(
                     0,
@@ -129,7 +129,7 @@ class MainActivity : AppCompatActivity() {
             val category = TextView(this).apply {
                 text = recipe.category
                 textSize = 14f
-                setTextColor(Color.rgb(110, 115, 105))
+                setTextColor(getThemeColor(MaterialR.attr.colorOnSurfaceVariant))
                 setPadding(0, 12, 0, 4)
             }
 
@@ -137,7 +137,7 @@ class MainActivity : AppCompatActivity() {
             val time = TextView(this).apply {
                 text = "⏱ ${recipe.preparationTime} minutes"
                 textSize = 14f
-                setTextColor(Color.rgb(80, 85, 78))
+                setTextColor(getThemeColor(MaterialR.attr.colorOnSurfaceVariant))
             }
 
             card.addView(header)

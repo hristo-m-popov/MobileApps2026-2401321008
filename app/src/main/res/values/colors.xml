@@ -1,19 +1,38 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <!-- RecipeBox brand colors -->
+    <!-- Brand -->
     <color name="primary">#386B4A</color>
     <color name="on_primary">#FFFFFF</color>
 
     <color name="secondary">#789477</color>
     <color name="on_secondary">#FFFFFF</color>
 
+    <color name="tertiary">#B07D55</color>
+    <color name="on_tertiary">#FFFFFF</color>
+
     <!-- Light theme -->
-    <color name="light_background">#FAF8F3</color>
+    <color name="light_background">#F5F6F1</color>
     <color name="light_surface">#FFFFFF</color>
-    <color name="light_on_surface">#242B25</color>
+    <color name="light_on_surface">#202820</color>
+
     <color name="light_surface_variant">#E8EDE5</color>
-    <color name="light_on_surface_variant">#444D45</color>
+    <color name="light_on_surface_variant">#465349</color>
+
+    <color name="light_primary_container">#DCEBDD</color>
+    <color name="light_on_primary_container">#193B25</color>
+
+    <color name="light_secondary_container">#E0E7DE</color>
+    <color name="light_on_secondary_container">#354638</color>
+
+    <color name="light_tertiary_container">#F3E3D5</color>
+    <color name="light_on_tertiary_container">#4D3422</color>
+
+    <color name="light_outline">#747D73</color>
+    <color name="light_outline_variant">#C5CDC3</color>
+
+    <color name="light_error">#BA1A1A</color>
+    <color name="light_on_error">#FFFFFF</color>
 
     <!-- Dark theme -->
     <color name="dark_primary">#A2D0A8</color>
@@ -22,10 +41,29 @@
     <color name="dark_secondary">#B6CDB1</color>
     <color name="dark_on_secondary">#263C29</color>
 
-    <color name="dark_background">#171C18</color>
-    <color name="dark_surface">#202821</color>
-    <color name="dark_on_surface">#E3E9E1</color>
-    <color name="dark_surface_variant">#39453B</color>
-    <color name="dark_on_surface_variant">#C1CCC0</color>
+    <color name="dark_tertiary">#E2B995</color>
+    <color name="dark_on_tertiary">#462B16</color>
+
+    <color name="dark_background">#141A15</color>
+    <color name="dark_surface">#1C241E</color>
+    <color name="dark_on_surface">#E1E8DF</color>
+
+    <color name="dark_surface_variant">#354238</color>
+    <color name="dark_on_surface_variant">#C2CEC2</color>
+
+    <color name="dark_primary_container">#284C33</color>
+    <color name="dark_on_primary_container">#D9EBDD</color>
+
+    <color name="dark_secondary_container">#354639</color>
+    <color name="dark_on_secondary_container">#D8E5D6</color>
+
+    <color name="dark_tertiary_container">#5C412D</color>
+    <color name="dark_on_tertiary_container">#F5DCC6</color>
+
+    <color name="dark_outline">#89968A</color>
+    <color name="dark_outline_variant">#465448</color>
+
+    <color name="dark_error">#FFB4AB</color>
+    <color name="dark_on_error">#690005</color>
 
 </resources>

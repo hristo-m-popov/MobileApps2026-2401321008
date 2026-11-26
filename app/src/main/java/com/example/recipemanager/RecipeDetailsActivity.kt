@@ -1,7 +1,7 @@
-
 package com.example.recipemanager
 
 import android.os.Bundle
+import android.content.Intent
 import android.widget.Button
 import android.widget.TextView
 import android.widget.Toast
@@ -9,12 +9,12 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import com.example.recipemanager.data.RecipeDatabase
 import kotlinx.coroutines.launch
-import android.content.Intent
 
 class RecipeDetailsActivity : AppCompatActivity() {
 
     private var isFavorite = false
     private lateinit var btnFavorite: Button
+    private var recipeId = -1
 
     private fun updateFavoriteButton() {
         btnFavorite.text = if (isFavorite) {
@@ -28,43 +28,14 @@ class RecipeDetailsActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_recipe_details)
 
-        val recipeId = intent.getIntExtra("RECIPE_ID", -1)
+        recipeId = intent.getIntExtra("RECIPE_ID", -1)
 
         if (recipeId == -1) {
             finish()
             return
         }
 
-        val database = RecipeDatabase.getDatabase(applicationContext)
-
-        val tvRecipeName = findViewById<TextView>(R.id.tvRecipeName)
-        val tvRecipeCategory = findViewById<TextView>(R.id.tvRecipeCategory)
-        val tvPreparationTime = findViewById<TextView>(R.id.tvPreparationTime)
-        val tvIngredients = findViewById<TextView>(R.id.tvIngredients)
-        val tvInstructions = findViewById<TextView>(R.id.tvInstructions)
         btnFavorite = findViewById(R.id.btnFavorite)
-
-        lifecycleScope.launch {
-            val recipe = database.recipeDao().getRecipeById(recipeId)
-
-            if (recipe == null) {
-                Toast.makeText(
-                    this@RecipeDetailsActivity,
-                    "Recipe not found",
-                    Toast.LENGTH_SHORT
-                ).show()
-                finish()
-                return@launch
-            }
-
-            tvRecipeName.text = recipe.name
-            tvRecipeCategory.text = recipe.category
-            tvPreparationTime.text = "${recipe.preparationTime} minutes"
-            tvIngredients.text = recipe.ingredients
-            tvInstructions.text = recipe.instructions
-            isFavorite = recipe.isFavorite
-            updateFavoriteButton()
-        }
 
         findViewById<Button>(R.id.btnEditRecipe).setOnClickListener {
             val intent = Intent(this, AddRecipeActivity::class.java)
@@ -73,7 +44,6 @@ class RecipeDetailsActivity : AppCompatActivity() {
         }
 
         findViewById<Button>(R.id.btnDeleteRecipe).setOnClickListener {
-
             val builder = androidx.appcompat.app.AlertDialog.Builder(this)
 
             builder.setTitle("Delete recipe")
@@ -82,7 +52,6 @@ class RecipeDetailsActivity : AppCompatActivity() {
             builder.setNegativeButton("Cancel", null)
 
             builder.setPositiveButton("Delete") { _, _ ->
-
                 lifecycleScope.launch {
                     val database = RecipeDatabase.getDatabase(applicationContext)
                     val recipe = database.recipeDao().getRecipeById(recipeId)
@@ -125,40 +94,71 @@ class RecipeDetailsActivity : AppCompatActivity() {
             }
         }
 
-
         findViewById<Button>(R.id.btnShareRecipe).setOnClickListener {
-
             lifecycleScope.launch {
                 val database = RecipeDatabase.getDatabase(applicationContext)
                 val recipe = database.recipeDao().getRecipeById(recipeId)
 
                 if (recipe != null) {
-
                     val shareText = """
-                ${recipe.name}
+                        ${recipe.name}
 
-                Category: ${recipe.category}
-                Preparation time: ${recipe.preparationTime} minutes
+                        Category: ${recipe.category}
+                        Preparation time: ${recipe.preparationTime} minutes
 
-                Ingredients:
-                ${recipe.ingredients}
+                        Ingredients:
+                        ${recipe.ingredients}
 
-                Instructions:
-                ${recipe.instructions}
-            """.trimIndent()
+                        Instructions:
+                        ${recipe.instructions}
+                    """.trimIndent()
 
                     val shareIntent = Intent(Intent.ACTION_SEND).apply {
+                        action = Intent.ACTION_SEND
                         type = "text/plain"
                         putExtra(Intent.EXTRA_SUBJECT, recipe.name)
                         putExtra(Intent.EXTRA_TEXT, shareText)
+                        addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                     }
 
-                    startActivity(
-                        Intent.createChooser(shareIntent, "Share recipe")
-                    )
+                    val chooser = Intent.createChooser(shareIntent, "Share recipe")
+
+                    startActivity(chooser)
                 }
             }
         }
+    }
 
+    override fun onResume() {
+        super.onResume()
+        loadRecipe()
+    }
+
+    private fun loadRecipe() {
+        lifecycleScope.launch {
+            val database = RecipeDatabase.getDatabase(applicationContext)
+            val recipe = database.recipeDao().getRecipeById(recipeId)
+
+            if (recipe == null) {
+                Toast.makeText(
+                    this@RecipeDetailsActivity,
+                    "Recipe not found",
+                    Toast.LENGTH_SHORT
+                ).show()
+
+                finish()
+                return@launch
+            }
+
+            findViewById<TextView>(R.id.tvRecipeName).text = recipe.name
+            findViewById<TextView>(R.id.tvRecipeCategory).text = recipe.category
+            findViewById<TextView>(R.id.tvPreparationTime).text =
+                "${recipe.preparationTime} minutes"
+            findViewById<TextView>(R.id.tvIngredients).text = recipe.ingredients
+            findViewById<TextView>(R.id.tvInstructions).text = recipe.instructions
+
+            isFavorite = recipe.isFavorite
+            updateFavoriteButton()
+        }
     }
 }

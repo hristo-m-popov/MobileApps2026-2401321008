@@ -16,7 +16,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Recipe name"
-            android:textColor="#2E5D42"
+            android:textColor="?attr/colorPrimary"
             android:textSize="28sp"
             android:textStyle="bold" />
 
@@ -41,7 +41,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="28dp"
             android:text="Ingredients"
-            android:textColor="#2E5D42"
+            android:textColor="?attr/colorPrimary"
             android:textSize="20sp"
             android:textStyle="bold" />
 
@@ -58,7 +58,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="28dp"
             android:text="Instructions"
-            android:textColor="#2E5D42"
+            android:textColor="?attr/colorPrimary"
             android:textSize="20sp"
             android:textStyle="bold" />
 
