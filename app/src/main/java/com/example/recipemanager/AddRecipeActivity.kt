@@ -1,4 +1,3 @@
-
 package com.example.recipemanager
 
 import android.os.Bundle
@@ -8,21 +7,28 @@ import android.widget.EditText
 import android.widget.Spinner
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
 import com.example.recipemanager.data.Recipe
 import com.example.recipemanager.data.RecipeDatabase
+import com.example.recipemanager.repository.RecipeRepository
+import com.example.recipemanager.viewmodel.RecipeViewModel
+import com.example.recipemanager.viewmodel.RecipeViewModelFactory
 import kotlinx.coroutines.launch
 
 class AddRecipeActivity : AppCompatActivity() {
 
     private var recipeId: Int = -1
+    private lateinit var viewModel: RecipeViewModel
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_add_recipe)
 
         val database = RecipeDatabase.getDatabase(applicationContext)
-        val recipeDao = database.recipeDao()
+        val repository = RecipeRepository(database.recipeDao())
+        val factory = RecipeViewModelFactory(repository)
+        viewModel = ViewModelProvider(this, factory)[RecipeViewModel::class.java]
 
         val etRecipeName = findViewById<EditText>(R.id.etRecipeName)
         val spCategory = findViewById<Spinner>(R.id.spCategory)
@@ -61,7 +67,7 @@ class AddRecipeActivity : AppCompatActivity() {
             btnSaveRecipe.text = "Update recipe"
 
             lifecycleScope.launch {
-                val recipe = recipeDao.getRecipeById(recipeId)
+                val recipe = viewModel.getRecipeById(recipeId)
 
                 if (recipe != null) {
                     etRecipeName.setText(recipe.name)
@@ -126,12 +132,11 @@ class AddRecipeActivity : AppCompatActivity() {
                         instructions = instructions
                     )
 
-                    recipeDao.insertRecipe(recipe)
-
+                    viewModel.insertRecipe(recipe)
 
                 } else {
                     // Update an existing recipe
-                    val existingRecipe = recipeDao.getRecipeById(recipeId)
+                    val existingRecipe = viewModel.getRecipeById(recipeId)
 
                     if (existingRecipe != null) {
                         val updatedRecipe = existingRecipe.copy(
@@ -142,10 +147,9 @@ class AddRecipeActivity : AppCompatActivity() {
                             instructions = instructions
                         )
 
-                        recipeDao.updateRecipe(updatedRecipe)
+                        viewModel.updateRecipe(updatedRecipe)
                     }
                 }
-
 
                 Toast.makeText(
                     this@AddRecipeActivity,

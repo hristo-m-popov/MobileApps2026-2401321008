@@ -1,9 +1,10 @@
-
 package com.example.recipemanager
 
 import android.content.Intent
+import android.graphics.Typeface
+import android.graphics.drawable.GradientDrawable
 import android.os.Bundle
-import android.view.Gravity
+import android.util.TypedValue
 import android.widget.Button
 import android.widget.EditText
 import android.widget.LinearLayout
@@ -12,58 +13,32 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.widget.addTextChangedListener
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
+import com.example.recipemanager.data.Recipe
 import com.example.recipemanager.data.RecipeDatabase
 import com.example.recipemanager.repository.RecipeRepository
 import com.example.recipemanager.viewmodel.RecipeViewModel
 import com.example.recipemanager.viewmodel.RecipeViewModelFactory
 import kotlinx.coroutines.launch
-import android.graphics.Typeface
-import android.graphics.drawable.GradientDrawable
-import android.view.View
-import android.util.TypedValue
 import com.google.android.material.R as MaterialR
 
 class MainActivity : AppCompatActivity() {
 
     private lateinit var viewModel: RecipeViewModel
     private lateinit var recipesContainer: LinearLayout
-
-    private var selectedCategory = "All"
-    private var allRecipesList = emptyList<com.example.recipemanager.data.Recipe>()
-
-    private var searchQuery = ""
     private lateinit var etSearch: EditText
 
     private fun getThemeColor(attribute: Int): Int {
         val typedValue = TypedValue()
-
         theme.resolveAttribute(attribute, typedValue, true)
-
         return typedValue.data
     }
 
-    private fun displayRecipes() {
+    private fun displayRecipes(filteredRecipes: List<Recipe>) {
         recipesContainer.removeAllViews()
-
-        val filteredRecipes = allRecipesList.filter { recipe ->
-
-            val matchesCategory = when (selectedCategory) {
-                "Favorites" -> recipe.isFavorite
-                "All" -> true
-                else -> recipe.category == selectedCategory
-            }
-
-            val matchesSearch = recipe.name.contains(
-                searchQuery,
-                ignoreCase = true
-            )
-
-            matchesCategory && matchesSearch
-        }
 
         if (filteredRecipes.isEmpty()) {
             val emptyText = TextView(this).apply {
-                text = if (selectedCategory == "Favorites") {
+                text = if (viewModel.selectedCategory.value == "Favorites") {
                     "No favorite recipes yet. ❤️"
                 } else {
                     "No recipes found."
@@ -167,7 +142,6 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
@@ -176,16 +150,13 @@ class MainActivity : AppCompatActivity() {
         val repository = RecipeRepository(database.recipeDao())
         val factory = RecipeViewModelFactory(repository)
 
-        viewModel = ViewModelProvider(this, factory)
-            .get(RecipeViewModel::class.java)
+        viewModel = ViewModelProvider(this, factory)[RecipeViewModel::class.java]
 
         recipesContainer = findViewById(R.id.llRecipes)
-
         etSearch = findViewById(R.id.etSearch)
 
         etSearch.addTextChangedListener {
-            searchQuery = it.toString()
-            displayRecipes()
+            viewModel.setSearchQuery(it.toString())
         }
 
         val btnAll = findViewById<Button>(R.id.btnAll)
@@ -195,28 +166,23 @@ class MainActivity : AppCompatActivity() {
         val btnFavorites = findViewById<Button>(R.id.btnFavorites)
 
         btnAll.setOnClickListener {
-            selectedCategory = "All"
-            displayRecipes()
+            viewModel.setSelectedCategory("All")
         }
 
         btnMain.setOnClickListener {
-            selectedCategory = "Main dishes"
-            displayRecipes()
+            viewModel.setSelectedCategory("Main dishes")
         }
 
         btnDesserts.setOnClickListener {
-            selectedCategory = "Desserts"
-            displayRecipes()
+            viewModel.setSelectedCategory("Desserts")
         }
 
         btnSalads.setOnClickListener {
-            selectedCategory = "Salads"
-            displayRecipes()
+            viewModel.setSelectedCategory("Salads")
         }
 
         btnFavorites.setOnClickListener {
-            selectedCategory = "Favorites"
-            displayRecipes()
+            viewModel.setSelectedCategory("Favorites")
         }
 
         findViewById<Button>(R.id.btnAddRecipe).setOnClickListener {
@@ -224,9 +190,8 @@ class MainActivity : AppCompatActivity() {
         }
 
         lifecycleScope.launch {
-            viewModel.allRecipes.collect { recipes ->
-                allRecipesList = recipes
-                displayRecipes()
+            viewModel.filteredRecipes.collect { recipes ->
+                displayRecipes(recipes)
             }
         }
     }

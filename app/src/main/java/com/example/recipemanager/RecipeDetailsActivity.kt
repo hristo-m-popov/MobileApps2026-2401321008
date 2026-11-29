@@ -1,13 +1,17 @@
 package com.example.recipemanager
 
-import android.os.Bundle
 import android.content.Intent
+import android.os.Bundle
 import android.widget.Button
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
 import com.example.recipemanager.data.RecipeDatabase
+import com.example.recipemanager.repository.RecipeRepository
+import com.example.recipemanager.viewmodel.RecipeViewModel
+import com.example.recipemanager.viewmodel.RecipeViewModelFactory
 import kotlinx.coroutines.launch
 
 class RecipeDetailsActivity : AppCompatActivity() {
@@ -15,6 +19,7 @@ class RecipeDetailsActivity : AppCompatActivity() {
     private var isFavorite = false
     private lateinit var btnFavorite: Button
     private var recipeId = -1
+    private lateinit var viewModel: RecipeViewModel
 
     private fun updateFavoriteButton() {
         btnFavorite.text = if (isFavorite) {
@@ -35,6 +40,11 @@ class RecipeDetailsActivity : AppCompatActivity() {
             return
         }
 
+        val database = RecipeDatabase.getDatabase(applicationContext)
+        val repository = RecipeRepository(database.recipeDao())
+        val factory = RecipeViewModelFactory(repository)
+        viewModel = ViewModelProvider(this, factory)[RecipeViewModel::class.java]
+
         btnFavorite = findViewById(R.id.btnFavorite)
 
         findViewById<Button>(R.id.btnEditRecipe).setOnClickListener {
@@ -53,11 +63,10 @@ class RecipeDetailsActivity : AppCompatActivity() {
 
             builder.setPositiveButton("Delete") { _, _ ->
                 lifecycleScope.launch {
-                    val database = RecipeDatabase.getDatabase(applicationContext)
-                    val recipe = database.recipeDao().getRecipeById(recipeId)
+                    val recipe = viewModel.getRecipeById(recipeId)
 
                     if (recipe != null) {
-                        database.recipeDao().deleteRecipe(recipe)
+                        viewModel.deleteRecipe(recipe)
 
                         Toast.makeText(
                             this@RecipeDetailsActivity,
@@ -74,30 +83,25 @@ class RecipeDetailsActivity : AppCompatActivity() {
         }
 
         btnFavorite.setOnClickListener {
-            lifecycleScope.launch {
-                isFavorite = !isFavorite
+            isFavorite = !isFavorite
 
-                val database = RecipeDatabase.getDatabase(applicationContext)
+            viewModel.updateFavoriteStatus(
+                recipeId,
+                isFavorite
+            )
 
-                database.recipeDao().updateFavoriteStatus(
-                    recipeId,
-                    isFavorite
-                )
+            updateFavoriteButton()
 
-                updateFavoriteButton()
-
-                Toast.makeText(
-                    this@RecipeDetailsActivity,
-                    if (isFavorite) "Added to favorites!" else "Removed from favorites!",
-                    Toast.LENGTH_SHORT
-                ).show()
-            }
+            Toast.makeText(
+                this@RecipeDetailsActivity,
+                if (isFavorite) "Added to favorites!" else "Removed from favorites!",
+                Toast.LENGTH_SHORT
+            ).show()
         }
 
         findViewById<Button>(R.id.btnShareRecipe).setOnClickListener {
             lifecycleScope.launch {
-                val database = RecipeDatabase.getDatabase(applicationContext)
-                val recipe = database.recipeDao().getRecipeById(recipeId)
+                val recipe = viewModel.getRecipeById(recipeId)
 
                 if (recipe != null) {
                     val shareText = """
@@ -136,8 +140,7 @@ class RecipeDetailsActivity : AppCompatActivity() {
 
     private fun loadRecipe() {
         lifecycleScope.launch {
-            val database = RecipeDatabase.getDatabase(applicationContext)
-            val recipe = database.recipeDao().getRecipeById(recipeId)
+            val recipe = viewModel.getRecipeById(recipeId)
 
             if (recipe == null) {
                 Toast.makeText(

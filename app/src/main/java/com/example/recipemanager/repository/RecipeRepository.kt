@@ -35,4 +35,8 @@ class RecipeRepository(
     fun getFavoriteRecipes(): Flow<List<Recipe>> {
         return recipeDao.getFavoriteRecipes()
     }
+
+    suspend fun updateFavoriteStatus(recipeId: Int, isFavorite: Boolean) {
+        recipeDao.updateFavoriteStatus(recipeId, isFavorite)
+    }
 }
