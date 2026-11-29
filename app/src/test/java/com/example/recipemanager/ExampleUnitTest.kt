@@ -1,17 +1,29 @@
 package com.example.recipemanager
 
+import com.example.recipemanager.data.Recipe
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
-import org.junit.Assert.*
-
-/**
- * Example local unit test, which will execute on the development machine (host).
- *
- * See [testing documentation](http://d.android.com/tools/testing).
- */
 class ExampleUnitTest {
+
     @Test
-    fun addition_isCorrect() {
-        assertEquals(4, 2 + 2)
+    fun recipeDataIsCreatedCorrectly() {
+
+        val recipe = Recipe(
+            name = "Pasta",
+            category = "Main Course",
+            preparationTime = 30,
+            ingredients = "Pasta, tomato sauce",
+            instructions = "Cook the pasta",
+            isFavorite = true
+        )
+
+        assertEquals("Pasta", recipe.name)
+        assertEquals("Main Course", recipe.category)
+        assertEquals(30, recipe.preparationTime)
+        assertTrue(recipe.isFavorite)
+        assertFalse(recipe.id < 0)
     }
 }
